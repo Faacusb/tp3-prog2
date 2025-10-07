@@ -2,6 +2,7 @@
 from producto import Producto
 from empleado import Empleado
 
+# Ejercicio 9. Los atributos de instancia son privados.
 class Empresa:
     def __init__(self, razonSocial: str):
         self.__razonSocial = razonSocial
@@ -28,8 +29,11 @@ class Empresa:
         # Agregar a la lista de empleados
         self.__empleados.append(empleado)
 
+# Ejercicio 6
     def bajaEmpleado(self, empleado: Empleado):
-        empleado.establecerEstado(Empleado.ESTADO_BAJA)
+        for e in self.__empleados:
+            if e == empleado: 
+                e.establecerEstado(Empleado.ESTADO_BAJA)
 
     def obtenerRazonSocial(self) -> str:
         return self.__razonSocial
@@ -37,6 +41,7 @@ class Empresa:
     def obtenerProductos(self) -> list:
         return self.__productos
     
+    # Ejercicio 7
     def obtenerEmpleadosDeAlta(self) -> list:
         empleados_alta = [empleado for empleado in self.__empleados if empleado.obtenerEstado() == Empleado.ESTADO_ALTA]
         return empleados_alta
@@ -48,6 +53,7 @@ class Empresa:
     def obtenerEmpleadosHistorico(self) -> list:
         return self.__empleados   
 
+# Ejercicio 8
     def __str__(self):
         texto = f"Empresa: {self.__razonSocial}\n"
         texto += "\n--- Productos ---\n"

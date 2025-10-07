@@ -1,13 +1,15 @@
+# Ejercicio 2
 class Empleado:
    
     ESTADO_ALTA = 1
     ESTADO_BAJA = 2
 
+# Ejercicio 9. Los atributos de instancia son privados.
     def __init__(self, nombres: str, apellidos: str):
         self.__numeroLegajo = None      # se establece más tarde
         self.__nombres = nombres
         self.__apellidos = apellidos
-        self.__estado = Empleado.ESTADO_ALTA  # valor por defecto al crear el empleado
+        self.__estado = Empleado.ESTADO_ALTA  # valor por defecto al crear el empleado. Ejercicio 3
 
 
     def establecerNumeroLegajo(self, numero: int):
@@ -22,7 +24,6 @@ class Empleado:
     def establecerEstado(self, estado: int):
         self.__estado = estado
 
-
     def obtenerNumeroLegajo(self) -> int:
         return self.__numeroLegajo
 
@@ -35,6 +36,7 @@ class Empleado:
     def obtenerEstado(self) -> int:
         return self.__estado
 
+# Ejercicio 8
     def __str__(self):
         estado_str = "ALTA" if self.__estado == Empleado.ESTADO_ALTA else "BAJA"
         return f"{self.__numeroLegajo} - {self.__nombres} {self.__apellidos} (Estado: {estado_str})"
