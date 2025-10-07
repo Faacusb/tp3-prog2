@@ -4,36 +4,42 @@ class Empleado:
     ESTADO_BAJA = 2
 
     def __init__(self, nombres: str, apellidos: str):
-        self.numeroLegajo = None      # se establece más tarde
-        self.nombres = nombres
-        self.apellidos = apellidos
-        self.estado = Empleado.ESTADO_ALTA  # valor por defecto al crear el empleado
+        self.__numeroLegajo = None      # se establece más tarde
+        self.__nombres = nombres
+        self.__apellidos = apellidos
+        self.__estado = Empleado.ESTADO_ALTA  # valor por defecto al crear el empleado
 
 
     def establecerNumeroLegajo(self, numero: int):
-        self.numeroLegajo = numero
+        self.__numeroLegajo = numero
 
     def establecerNombres(self, nombres: str):
-        self.nombres = nombres
+        self.__nombres = nombres
 
     def establecerApellidos(self, apellidos: str):
-        self.apellidos = apellidos
+        self.__apellidos = apellidos
 
     def establecerEstado(self, estado: int):
-        self.estado = estado
+        self.__estado = estado
 
 
     def obtenerNumeroLegajo(self) -> int:
-        return self.numeroLegajo
+        return self.__numeroLegajo
 
     def obtenerNombres(self) -> str:
-        return self.nombres
+        return self.__nombres
 
     def obtenerApellidos(self) -> str:
-        return self.apellidos
+        return self.__apellidos
 
     def obtenerEstado(self) -> int:
-        return self.estado
+        return self.__estado
 
     def __str__(self):
-        return f"{self.numeroLegajo} - {self.nombres} {self.apellidos} (Estado: {self.estado})"
+        estado_str = "ALTA" if self.__estado == Empleado.ESTADO_ALTA else "BAJA"
+        return f"{self.__numeroLegajo} - {self.__nombres} {self.__apellidos} (Estado: {estado_str})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Empleado):
+            return False
+        return self.__numeroLegajo == other.__numeroLegajo

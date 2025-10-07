@@ -1,23 +1,53 @@
+from empresa import Empresa
 from empleado import Empleado
+from producto import Producto
+
+#crear empresa
+empresa1 = Empresa('Fravega')
+empresa2 = Empresa('Mercado Libre SRL')
+
+#creacion productos
+
+prod1 = Producto('Notebook Gamer G15')
+prod2 = Producto('Teclado Logitech Mx Keys')
+prod3 = Producto('Monitor Lg UltraGear')
+prod4 = Producto('Silla ergonomica')
+
+
+#agregar productos
+
+empresa1.agregarProducto(prod1)
+empresa1.agregarProducto(prod2)
+empresa2.agregarProducto(prod3)
+empresa2.agregarProducto(prod4)
+
 
 # Crear empleado
 empleado01 = Empleado('Lionel', 'Messi')
+empleado02 = Empleado('Angel', 'Di Maria')
+empleado03 = Empleado('Dibu', 'Martinez')
+empleado04 = Empleado('Rodrigo', 'De Paul')
+empleado05 = Empleado('Enzo', 'Fernandez')
+empleado06 = Empleado('Julian', 'Alvarez')
 
-# Establecer número de legajo
-empleado01.establecerNumeroLegajo(10)
+#dar de alta empleado
 
-# Mostrar los datos del empleado
-print('---Datos del empleado---')
-print(f"Legajo: {empleado01.obtenerNumeroLegajo()}")
-print(f"Nombres: {empleado01.obtenerNombres()}")
-print(f"Apellidos: {empleado01.obtenerApellidos()}")
-print(f"Estado: {empleado01.obtenerEstado()}")
+empresa1.altaEmpleado(empleado01)
+empresa1.altaEmpleado(empleado02)
+empresa1.altaEmpleado(empleado03)
 
-# baja de estado
-empleado01.establecerEstado(Empleado.ESTADO_BAJA)
-print('\n---Despues del cambio de estado---')
-print(empleado01)
+empresa2.altaEmpleado(empleado04)
+empresa2.altaEmpleado(empleado05)
+empresa2.altaEmpleado(empleado06)
 
-# alta de estado
-empleado01.establecerEstado(Empleado.ESTADO_ALTA)
-print(empleado01)
+
+# baja de estado empleado
+empresa1.bajaEmpleado(empleado02)
+empresa1.bajaEmpleado(empleado03)
+
+
+# Mostrar la información de ambas empresas
+print("\n--- INFORMACIÓN DE EMPRESAS ---\n")
+print(empresa1)
+print("\n-----------------------------\n")
+print(empresa2)

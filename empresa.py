@@ -4,46 +4,66 @@ from empleado import Empleado
 
 class Empresa:
     def __init__(self, razonSocial: str):
-        self.razonSocial = razonSocial
-        self.empleados = []  # lista para almacenar empleados
-        self.productos = []  # lista para almacenar productos
+        self.__razonSocial = razonSocial
+        self.__empleados = []  # lista para almacenar empleados
+        self.__productos = []  # lista para almacenar productos
 
     def establecerRazonSocial(self, razonSocial: str):
-        self.razonSocial = razonSocial
+        self.__razonSocial = razonSocial
 
     def agregarProducto(self, producto):
-        self.productos.append(producto)
+        self.__productos.append(producto)
     
     def removerProducto(self, producto):
-        self.productos.remove(producto)
+        self.__productos.remove(producto)
 
-def altaEmpleado(self, empleado: Empleado):
-    # Obtener el número de legajo máximo actual. Ejercicio 5
-    legajos = [e.obtenerNumeroLegajo() for e in self.empleados if e.obtenerNumeroLegajo() is not None]
-    max_legajo = max(legajos) if legajos else 0
-    # Asignar el siguiente número de legajo
-    empleado.establecerNumeroLegajo(max_legajo + 1)
-    # Asignar estado de alta
-    empleado.establecerEstado(Empleado.ESTADO_ALTA)
-    # Agregar a la lista de empleados
-    self.empleados.append(empleado)
+    def altaEmpleado(self, empleado: Empleado):
+        # Obtener el número de legajo máximo actual. Ejercicio 5
+        legajos = [e.obtenerNumeroLegajo() for e in self.__empleados if e.obtenerNumeroLegajo() is not None]
+        max_legajo = max(legajos) if legajos else 0
+        # Asignar el siguiente número de legajo
+        empleado.establecerNumeroLegajo(max_legajo + 1)
+        # Asignar estado de alta
+        empleado.establecerEstado(Empleado.ESTADO_ALTA)
+        # Agregar a la lista de empleados
+        self.__empleados.append(empleado)
 
-def bajaEmpleado(self, empleado: Empleado):
-    empleado.establecerEstado(Empleado.ESTADO_BAJA)
+    def bajaEmpleado(self, empleado: Empleado):
+        empleado.establecerEstado(Empleado.ESTADO_BAJA)
 
     def obtenerRazonSocial(self) -> str:
-        return self.razonSocial
+        return self.__razonSocial
     
     def obtenerProductos(self) -> list:
-        return self.productos
+        return self.__productos
     
     def obtenerEmpleadosDeAlta(self) -> list:
-        empleados_alta = [empleado for empleado in self.empleados if empleado.obtenerEstado() == Empleado.ESTADO_ALTA]
+        empleados_alta = [empleado for empleado in self.__empleados if empleado.obtenerEstado() == Empleado.ESTADO_ALTA]
         return empleados_alta
     
     def obtenerEmpleadosDeBaja(self) -> list:
-        empleados_baja = [empleado for empleado in self.empleados if empleado.obtenerEstado() == Empleado.ESTADO_BAJA]
+        empleados_baja = [empleado for empleado in self.__empleados if empleado.obtenerEstado() == Empleado.ESTADO_BAJA]
         return empleados_baja
     
     def obtenerEmpleadosHistorico(self) -> list:
-        return self.empleados      
+        return self.__empleados   
+
+    def __str__(self):
+        texto = f"Empresa: {self.__razonSocial}\n"
+        texto += "\n--- Productos ---\n"
+        if self.__productos:
+            texto += "\n".join(str(p) for p in self.__productos)
+        else:
+            texto += "Sin productos registrados."
+        texto += "\n\n--- Empleados en estado ALTA ---\n"
+        empleados_alta = self.obtenerEmpleadosDeAlta()
+        if empleados_alta:
+            texto += "\n".join(str(e) for e in empleados_alta)
+        else:
+            texto += "Sin empleados activos."
+        return texto
+
+    def __eq__(self, other):
+        if not isinstance(other, Empresa):
+            return False
+        return self.__razonSocial == other.__razonSocial   
